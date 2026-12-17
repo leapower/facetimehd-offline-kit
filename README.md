@@ -13,6 +13,7 @@ facetimehd-offline-kit/
 ├── README.md                          本说明文档
 ├── restore.sh                         离线一键恢复脚本（推荐，无需 GitHub）
 ├── install-facetimehd.sh              联网安装脚本（需能访问 GitHub，适合新内核）
+├── push-to-github.sh                  一键同步本仓库到 GitHub（建公开仓库 + 推送）
 └── payload/
     └── facetimehd-payload.tar.gz      固件 + 驱动源码备份（784 KB）
 ```
@@ -139,6 +140,20 @@ sudo udevadm trigger --subsystem-match=video4linux
 ```bash
 sha256sum payload/facetimehd-payload.tar.gz
 ```
+
+---
+
+## 同步到 GitHub（可选）
+
+本仓库托管在 Gitee。若要再同步一份到 GitHub 并公开，在网络可访问 github.com 的机器上：
+
+```bash
+GITHUB_TOKEN=ghp_xxx bash push-to-github.sh <你的GitHub用户名>
+```
+
+脚本会自动建公开仓库、推送、匿名验证。Token 需要 `repo` 权限，可在 https://github.com/settings/tokens 生成；用后建议撤销。
+
+> 注意：`push-to-github.sh` 需要能访问 **github.com** 主域名（git push 走这里），仅 api/raw 子域通是不够的。
 
 ---
 
